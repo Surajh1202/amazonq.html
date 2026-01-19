@@ -1,0 +1,25 @@
+@@COMMAND TO INSTALL AMAZON Q@@
+# Remove any old attempts
+rm -rf kirocli kirocli.zip
+
+# Download the latest zip
+curl --proto '=https' --tlsv1.2 -sSf 'https://desktop-release.q.us-east-1.amazonaws.com/latest/kirocli-x86_64-linux.zip' -o 'kirocli.zip'
+
+# Unzip it
+unzip kirocli.zip -d kirocli
+
+# q login --use-device-flow
+
+
+# TO FIND Q FILE LOCATION
+ find . -name "q"
+
+
+## 1. Create a shortcut so 'q' works everywhere
+sudo ln -sf $(pwd)/bin/q /usr/local/bin/q
+
+# 2. Make sure the file has permission to run
+sudo chmod +x ./bin/q
+
+# 3. Start the login process using the Device Flow
+q login --use-device-flow
